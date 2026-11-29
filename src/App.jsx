@@ -10,14 +10,8 @@ export default function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    loadPosts();
+    fetchPosts().then(setPosts).finally(() => setLoading(false));
   }, []);
-
-  const loadPosts = async () => {
-    const data = await fetchPosts();
-    setPosts(data);
-    setLoading(false);
-  };
 
   return (
     <Router>
@@ -28,20 +22,13 @@ export default function App() {
         </header>
         
         <Routes>
-          <Route 
-            path="/" 
-            element={
-              loading ? (
-                <div>Загрузка...</div>
-              ) : (
-                <div className="posts-list">
-                  {posts.map(post => (
-                    <PostCard key={post.id} post={post} />
-                  ))}
-                </div>
-              )
-            } 
-          />
+          <Route path="/" element={
+            loading ? <div>Загрузка...</div> : (
+              <div className="posts-list">
+                {posts.map(p => <PostCard key={p.id} post={p} />)}
+              </div>
+            )
+          } />
           <Route path="/posts/new" element={<PostForm />} />
           <Route path="/posts/:id(\d+)" element={<PostView />} />
         </Routes>
