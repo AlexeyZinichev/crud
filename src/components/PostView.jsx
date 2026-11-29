@@ -6,8 +6,8 @@ export default function PostView() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [post, setPost] = useState(null);
-  const [isEditing, setIsEditing] = useState(false);
-  const [editContent, setEditContent] = useState('');
+  const [isEdit, setIsEdit] = useState(false);
+  const [editText, setEditText] = useState('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function PostView() {
     setLoading(true);
     const data = await fetchPostById(id);
     setPost(data);
-    setEditContent(data.content);
+    setEditText(data.content);
     setLoading(false);
   };
 
@@ -31,9 +31,9 @@ export default function PostView() {
 
   const handleSave = async () => {
     setLoading(true);
-    await updatePost(id, editContent);
-    setPost({ ...post, content: editContent });
-    setIsEditing(false);
+    await updatePost(id, editText);
+    setPost({ ...post, content: editText });
+    setIsEdit(false);
     setLoading(false);
   };
 
@@ -41,26 +41,26 @@ export default function PostView() {
 
   return (
     <div className="card-container">
-      {!isEditing ? (
+      {!isEdit ? (
         <>
-          <img src="https://via.placeholder.com/50" alt="Avatar" className="avatar" />
+          <img alt="Аватар" id="01a22593-c49d-7371-939d-1757224cea42" />
           <h3>Автор</h3>
           <p>{post.content}</p>
-          <span className="date">{new Date(post.created).toLocaleString()}</span>
+          <span>{new Date(post.created).toLocaleString()}</span>
           <div className="actions">
-            <button onClick={() => setIsEditing(true)}>Изменить</button>
+            <button onClick={() => setIsEdit(true)}>Изменить</button>
             <button onClick={handleDelete} className="delete-btn">Удалить</button>
           </div>
         </>
       ) : (
         <>
           <textarea 
-            value={editContent} 
-            onChange={(e) => setEditContent(e.target.value)} 
+            value={editText} 
+            onChange={(e) => setEditText(e.target.value)} 
           />
           <div className="actions">
             <button onClick={handleSave} disabled={loading}>Сохранить</button>
-            <button onClick={() => setIsEditing(false)}>❌</button>
+            <button onClick={() => setIsEdit(false)}>❌</button>
           </div>
         </>
       )}
