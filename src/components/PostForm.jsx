@@ -4,17 +4,18 @@ import { useState } from 'react';
 
 export default function PostForm() {
   const navigate = useNavigate();
-  const [content, setContent] = useState('');
+  const [text, setText] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!text.trim()) return;
     setLoading(true);
     try {
-      await createPost(content);
+      await createPost(text);
       navigate('/');
-    } catch (err) {
-      alert(err.message);
+    } catch {
+      alert('Ошибка при создании');
     } finally {
       setLoading(false);
     }
@@ -24,10 +25,10 @@ export default function PostForm() {
     <div className="card-container">
       <form onSubmit={handleSubmit}>
         <textarea 
-          value={content} 
-          onChange={(e) => setContent(e.target.value)} 
-          placeholder="Введите текст поста..." 
-          required 
+          value={text} 
+          onChange={(e) => setText(e.target.value)} 
+          placeholder="Введите текст поста..."
+          required
         />
         <div className="actions">
           <button type="submit" disabled={loading}>{loading ? 'Публикация...' : 'Опубликовать'}</button>
